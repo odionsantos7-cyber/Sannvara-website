@@ -1,0 +1,231 @@
+/* 
+  SANNVARA Brand Identity - Under Maintenance Stylesheet
+  Strategic Minimalism. Built to Endure.
+  Design Direction: Plain black minimalist portfolio, high-end editorial.
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap');
+
+:root {
+  /* Brand Color Palette */
+  --bg-color: #080808; /* Strict plain black */
+  --accent-color: #C0C742; /* Brand acid lime / chartreuse */
+  --text-primary: #FFFFFF;
+  --text-secondary: #DDDED8; /* Premium warm grey */
+  --text-muted: rgba(255, 255, 255, 0.70);
+  --text-dim: rgba(255, 255, 255, 0.35);
+  --border-color: rgba(255, 255, 255, 0.08);
+  
+  /* Typography */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-chivo: "Chivo Mono", monospace;
+  
+  /* Transition Curves */
+  --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Reset and Core Layout */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-color);
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--bg-color); /* Strict plain black (#080808) */
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  overflow-x: hidden;
+  position: relative;
+  padding: clamp(32px, 6vh, 64px) 24px clamp(24px, 4vh, 48px) 24px;
+}
+
+/* Main Content Wrapper */
+.maintenance-main {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex-grow: 1;
+  justify-content: center;
+}
+
+/* --- Top Header Title --- */
+.maintenance-header {
+  margin-top: clamp(24px, 4vh, 48px); /* Elegant vertical position */
+  margin-bottom: clamp(16px, 2vh, 24px);
+}
+
+.maintenance-title {
+  font-family: var(--font-sans);
+  font-size: clamp(0.9rem, 2.2vw, 1.25rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
+  text-transform: uppercase;
+}
+
+/* --- Brand Logo Display --- */
+.logo-group {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: clamp(24px, 4vh, 48px);
+}
+
+.brand-logo-container {
+  width: 100%;
+  max-width: clamp(800px, 98vw, 1600px); /* Massive premium logo presentation */
+  max-height: 48vh; /* Centrally align without pushing elements off-screen on smaller displays */
+  height: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.8s var(--ease-premium);
+}
+
+.brand-logo-container:hover {
+  transform: scale(1.02); /* Exquisite microscale interaction */
+}
+
+.brand-logo-svg {
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  display: block;
+}
+
+/* --- Contact Us Editorial Section --- */
+.contact-info-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: clamp(24px, 4vh, 48px);
+  font-family: var(--font-sans);
+}
+
+.contact-heading {
+  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+  font-weight: 600;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 16px;
+}
+
+.contact-address {
+  font-size: clamp(1rem, 2.2vw, 1.2rem);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  font-style: normal;
+  margin-bottom: 20px;
+  max-width: 380px;
+}
+
+.contact-row {
+  font-size: clamp(1rem, 2.2vw, 1.2rem);
+  font-weight: 400;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.contact-link {
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s var(--ease-premium);
+}
+
+.contact-link:hover {
+  color: var(--accent-color); /* Elegant brand lime pop on interaction */
+}
+
+/* --- Minimal Subtle Footer --- */
+.minimal-footer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  padding-top: 24px;
+}
+
+.footer-meta-line {
+  font-family: var(--font-chivo);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-secondary); /* Change to #DDDED8 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  letter-spacing: 0.08em;
+}
+
+.footer-divider {
+  color: rgba(255, 255, 255, 0.15);
+}
+
+.clock-live {
+  color: var(--text-secondary); /* Harmonized to #DDDED8 */
+  font-weight: 500;
+}
+
+.copyright-text {
+  font-family: var(--font-chivo); /* Change to Chivo Mono */
+  font-size: 11px;
+  font-weight: 400; /* Regular font weight */
+  color: var(--text-dim);
+  letter-spacing: 0.14em;
+}
+
+/* --- Entrance Transitions (Strategic Minimalism) --- */
+.anim-fade-up {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: visual-fade-up 1.4s var(--ease-premium) forwards;
+}
+
+.anim-fade-in {
+  opacity: 0;
+  animation: visual-fade-in 1.8s var(--ease-premium) forwards;
+}
+
+@keyframes visual-fade-up {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes visual-fade-in {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Accessibility Focus States */
+.contact-link:focus-visible {
+  outline: 1px solid var(--accent-color);
+  outline-offset: 4px;
+}
