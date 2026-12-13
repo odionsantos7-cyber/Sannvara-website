@@ -4,17 +4,24 @@
   Responsible for the live WAT timezone clock, date, and micro-interactions.
 */
 
-document.addEventListener('DOMContentLoaded', () => {
+function init() {
   initClock();
   initAmbientParallax();
-});
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
 
 /**
- * Initializes and updates the Live Digital Clock and Date in West Africa Time (WAT)
+ * Initializes and updates the Live Digital Clock, Date, and Year in West Africa Time (WAT)
  */
 function initClock() {
   const clockEl = document.getElementById('live-clock');
   const dateEl = document.getElementById('live-date');
+  const yearEl = document.getElementById('live-year');
 
   if (!clockEl || !dateEl) return;
 
@@ -29,40 +36,54 @@ function initClock() {
 
   const dateOptions = {
     timeZone: 'Africa/Lagos',
-    weekday: 'short',
-    month: 'short',
     day: '2-digit',
+    month: 'short',
     year: 'numeric'
   };
 
-  const timeFormatter = new Intl.DateTimeFormat('en-US', timeOptions);
-  const dateFormatter = new Intl.DateTimeFormat('en-US', dateOptions);
+  const yearOptions = {
+    timeZone: 'Africa/Lagos',
+    year: 'numeric'
+  };
+
+  const timeFormatter = new Intl.DateTimeFormat('en-GB', timeOptions);
+  const dateFormatter = new Intl.DateTimeFormat('en-GB', dateOptions);
+  const yearFormatter = new Intl.DateTimeFormat('en-GB', yearOptions);
 
   function tick() {
     const now = new Date();
     
     try {
-      // Format current time and date in Lagos timezone
+      // Format current time, date, and year in Lagos timezone
       const timeStr = timeFormatter.format(now);
       const dateStr = dateFormatter.format(now);
+      const yearStr = yearFormatter.format(now);
       
-      // Update DOM
+      // Update DOM (e.g., "13 DEC 2026" and "01:43:00 WAT")
       clockEl.textContent = `${timeStr} WAT`;
-      
-      // Format date beautifully: e.g., "MON, JUL 06, 2026"
-      // Intl formatter returns "Mon, Jul 06, 2026"
       dateEl.textContent = dateStr.toUpperCase();
+      if (yearEl) {
+        yearEl.textContent = yearStr;
+      }
     } catch (e) {
       // Fallback in case of parsing/formatting issues
       const fallbackTime = now.toUTCString();
       clockEl.textContent = fallbackTime.split(' ')[4] + ' UTC';
       dateEl.textContent = now.toDateString().toUpperCase();
+      if (yearEl) {
+        yearEl.textContent = String(now.getFullYear());
+      }
     }
   }
 
-  // Run tick immediately and then on every second interval
+  // Run tick immediately, on every second interval (rolls over daily at midnight),
+  // and whenever the user returns to the browser tab
   tick();
   setInterval(tick, 1000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) tick();
+  });
+  window.addEventListener('focus', tick);
 }
 
 /**
