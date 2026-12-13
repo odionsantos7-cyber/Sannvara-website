@@ -5,6 +5,7 @@
 */
 
 function init() {
+  ensureFavicon();
   initClock();
   initAmbientParallax();
 }
@@ -132,4 +133,34 @@ function initAmbientParallax() {
 
   // Start the frame updates
   requestAnimationFrame(animate);
+}
+
+/**
+ * Ensures the browser tab favicon updates reliably even when behind auth proxies
+ * or aggressive browser favicon caches.
+ */
+async function ensureFavicon() {
+  try {
+    const res = await fetch('/assets/aistudio/favicon_b408da3c.png?v=3', {
+      credentials: 'same-origin',
+    });
+    if (!res.ok) return;
+
+    const blob = await res.blob();
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      const dataUrl = reader.result;
+      if (typeof dataUrl !== 'string') return;
+
+      document.querySelectorAll('link[rel*="icon"]').forEach((link) => {
+        if (link instanceof HTMLLinkElement && link.rel !== 'apple-touch-icon') {
+          link.type = 'image/png';
+          link.href = dataUrl;
+        }
+      });
+    };
+    reader.readAsDataURL(blob);
+  } catch {
+    // Keep static <link rel="icon"> fallback
+  }
 }
